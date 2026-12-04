@@ -45,7 +45,7 @@
                     </div>
                     <button class="btn btn-primary w-100 mb-3">Зарегистрироваться</button>
                     <div class="text-center">
-                        <a href="{{ route('login') }}" class="btn btn-link">Уже зарегистрированы? Авторизация</a>
+                        <a href="{{ route('auth') }}" class="btn btn-link">Уже зарегистрированы? Авторизация</a>
                     </div>
                 </form>
             </div>

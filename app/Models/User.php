@@ -11,27 +11,41 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+
 class User extends Authenticatable
 {
 
     use HasFactory, Notifiable;
-    protected $guarded =['id'];
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $fillable = [
+        'name',
+        'login',
+        'email',
+        'phone',
+        'password',
+        'is_admin',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 
-    public function application()
+    // ← Ключевое: говорим Laravel использовать login как идентификатор
+    public function getAuthIdentifierName()
+    {
+        return 'login';
+    }
+    
+    public function applications()
     {
         return $this->hasMany(Application::class);
     }

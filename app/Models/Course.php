@@ -8,7 +8,7 @@ class Course extends Model
 {
     protected $guarded =['id'];
 
-    public function application()
+    public function applications()
     {
         return $this->hasMany(Application::class);
     }

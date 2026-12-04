@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
-class AuthControler extends Controller
+class AuthController extends Controller
 {
     public function showRegister()
     {
@@ -15,19 +15,21 @@ class AuthControler extends Controller
     public function regPost(Request $request)
     {
         $data = $request->validate([
-            'name' => 'request|strind|max:255',
-            'login' => 'request|strind|min:6|regex:/^[a-zA-z0-9]+$/|unique:users,login',
-            'email' => 'request|email|unique:users,email',
-            'phone' => 'request|strind',
-            'password' => 'request|strind|min:8',
+            'name' => 'required|string|max:255',
+            'login' => 'required|string|min:6|regex:/^[a-zA-z0-9]+$/|unique:users,login',
+            'email' => 'required|email|unique:users,email',
+            'phone' => 'required|string',
+            'password' => 'required|string|min:8',
         ],[
             'login.min'=> 'Логин должен быть длиной больше 6 символов',
             'login.regex'=> 'Логин должен содержать только латинские буквы и цифры',
             'login.unique'=> 'Данный логин уже занят',
+            'email.unique'=> 'Данный емайл уже занят',
             'password.min' => 'Пароль должен быть минимум 8 символов'
         ]);
+        $data['password'] = Hash::make($data['password']);
         User::create($data);
-        return redirect()->route('auth.auth');
+        return redirect()->route('auth');
     }
     public function showAuth()
     {
@@ -36,24 +38,24 @@ class AuthControler extends Controller
     public function authPost(Request $request)
     {
         $data = $request->validate([
-            'login' => 'request|strind|min:6|regex:/^[a-zA-z0-9]+$/|unique:users,login',
-            'password' => 'request|strind|min:8',
+            'login' => 'required',
+            'password' => 'required',
         ]);
-        if (Auth::attempt($data)){
+        if (Auth::attempt(['login' => $data['login'], 'password' => $data['password']])){
             $request->session()->regenerate();
                 if(Auth::user()->is_admin){
                     return redirect()->route('admin.index');
                 }
             return redirect()->route('dashboard');
         }
-        return back();
+        return back()->withErrors(['login' => 'Неверный логин или пароль'])->withInput();;
     }
 
     public function logout(Request $request){
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerate();
-        return redirect()->route('auth.auth');
+        return redirect()->route('auth');
     }
 
     

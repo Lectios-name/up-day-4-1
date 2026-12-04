@@ -1,0 +1,106 @@
+/* ===== @font-face ===== */
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/static/Inter_18pt-Light.ttf');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/static/Inter_18pt-Regular.ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/static/Inter_18pt-Medium.ttf');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/static/Inter_18pt-Bold.ttf');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-blue:       #007bff;  
+    --color-blue-dark:  #0d47a1;  
+    --color-gray:       #ced4da;  
+    --color-gray-light: #dee2e6;  
+    --color-white:      #ffffff;  
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;          
+    font-weight: 400;
+    color: #212529;
+    background-color: var(--color-gray-light);
+}
+
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;         
+    color: var(--color-blue-dark);
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 500;         
+    color: var(--color-blue-dark);
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 500;        
+}
+
+small, .text-muted, .form-text {
+    font-size: 12px;
+    font-weight: 300;         
+}
+
+.bg-primary { 
+    background-color: var(--color-blue) !important; 
+}
+.text-primary { 
+    color: var(--color-blue) !important; 
+}
+.btn-primary {
+    background-color: var(--color-blue);
+    border-color: var(--color-blue);
+}
+.btn-primary:hover {
+    background-color: var(--color-blue-dark);
+    border-color: var(--color-blue-dark);
+}
+
+
+.card {
+    border: 1px solid var(--color-gray);
+    border-radius: 8px;
+}
+.form-control, .form-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    border-color: var(--color-gray);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 .2rem rgba(0, 123, 255, .25);
+}
+
+.navbar {
+    background-color: var(--color-blue) !important;
+}
+.navbar-brand {
+    font-weight: 700;
+    color: var(--color-white) !important;
+}
