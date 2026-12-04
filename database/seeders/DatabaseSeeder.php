@@ -35,8 +35,8 @@ class DatabaseSeeder extends Seeder
             'is_admin' => true
         ]);
 
-        Course::create(['title' => 'Курс PHP']);
-        Course::create(['title' => 'Курс Laravel']);
-        Course::create(['title' => 'Курс PHP и Laravel']);
+        Course::create(['title' => 'Курс Повышения квалификаци']);
+        Course::create(['title' => 'Курс переподготовки']);
+        Course::create(['title' => 'Курс по охране труда']);
     }
 }
